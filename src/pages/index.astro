@@ -1,4 +1,3 @@
-
 ---
 import { getCollection } from "astro:content";
 import Layout from "../layouts/layout.astro";
@@ -9,12 +8,64 @@ const projects = await getCollection("projects");
 const featuredProjects = projects
   .filter((project) => project.data.featured)
   .sort((a, b) => (b.data.year ?? 0) - (a.data.year ?? 0));
+
+/* ---------- SEO ---------- */
+
+// Keywords first, name last (56 chars: won't be truncated in Google)
+const title = "Immersive Audio & Spatial Sound Design — Ariel J. Segués";
+
+// ~140 chars: fits without being cut off in search results
+const description =
+  "Immersive audio and spatial sound design for installations, exhibitions and audiovisual projects. Multichannel mixing in 5.1, 4.1.1 and 7.2.";
+
+// Requires `site: "https://your-domain.com"` in astro.config.mjs
+const siteUrl = (Astro.site ?? Astro.url).origin;
+
+// TODO: add your real profiles (LinkedIn, Vimeo, SoundCloud, Instagram...)
+const sameAs: string[] = [
+  // "https://www.linkedin.com/in/your-profile",
+  // "https://vimeo.com/your-profile",
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: `${siteUrl}/`,
+      name: "Ariel J. Segués",
+      description,
+      inLanguage: "en",
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: "Ariel J. Segués",
+      url: `${siteUrl}/`,
+      jobTitle: "Immersive Audio & Spatial Sound Designer",
+      description,
+      knowsAbout: [
+        "Immersive audio",
+        "Spatial sound design",
+        "Multichannel mixing",
+        "Surround sound",
+        "Sound design for installations and exhibitions",
+        "Audiovisual installations",
+      ],
+      ...(sameAs.length > 0 ? { sameAs } : {}),
+    },
+  ],
+};
 ---
 
-<Layout
-  title="Ariel J. Segués — Immersive Audio & Sound Design"
-  description="Immersive audio and spatial sound design for audiovisual installations, exhibitions and interactive experiences. Surround and multichannel audio."
->
+<Layout title={title} description={description}>
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(structuredData)}
+  />
+
   <main>
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
@@ -35,8 +86,8 @@ const featuredProjects = projects
           </h1>
 
           <p class="intro">
-            I create and mix sound for immersive spaces, audiovisual
-            installations and experiences — shaping how sound moves
+            I design and mix spatial sound for immersive spaces, audiovisual
+            installations and exhibitions — shaping how sound moves
             through and interacts with an environment.
           </p>
 
@@ -50,7 +101,11 @@ const featuredProjects = projects
     </section>
 
     <!-- SELECTED WORK -->
-    <section id="work" class="work">
+    <section id="work" class="work" aria-labelledby="work-heading">
+      <h2 id="work-heading" class="sr-only">
+        Selected immersive audio and sound design projects
+      </h2>
+
       <div class="section-topline">
         <p class="section-label">01 / Selected work</p>
         <span class="availability-link">A selection of projects</span>
@@ -65,8 +120,12 @@ const featuredProjects = projects
 
     <!-- ABOUT -->
     <section id="about" class="about" aria-labelledby="about-heading">
+      <h2 id="about-heading" class="sr-only">
+        About Ariel J. Segués, immersive audio and sound designer
+      </h2>
+
       <div class="section-topline">
-        <p id="about-heading" class="section-label">02 / About</p>
+        <p class="section-label">02 / About</p>
 
         <a href="/about" class="availability-link">
           More about me <span aria-hidden="true">↗</span>
@@ -82,7 +141,9 @@ const featuredProjects = projects
 
       <div class="format-line">
         <span class="format-label">Multichannel formats</span>
-        <span class="format-values">5.1 <i>·</i> 4.1.1 <i>·</i> 7.2</span>
+        <span class="format-values">
+          5.1 <i aria-hidden="true">·</i> 4.1.1 <i aria-hidden="true">·</i> 7.2
+        </span>
       </div>
     </section>
 
@@ -110,6 +171,19 @@ const featuredProjects = projects
 </Layout>
 
 <style>
+  /* Visually hidden, still read by search engines and screen readers */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
   .format-line {
     display: flex;
     align-items: baseline;
