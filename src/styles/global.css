@@ -2216,16 +2216,6 @@ audio {
 
 
 
-.about-contact a:not(.section-label):hover {
-
-  border-color: var(--accent);
-
-  color: var(--accent);
-
-}
-
-
-
 .about-photo {
 
   padding: 0 0 var(--section-space);
@@ -4428,7 +4418,7 @@ footer {
 
 
 
-.about-page .about-contact-link:hover {
+.about-page .about-contact-link:is(:hover, :focus-visible) {
 
   border-color: var(--accent);
 
@@ -4442,7 +4432,7 @@ footer {
 
 
 
-.about-page .about-contact-link:hover span {
+.about-page .about-contact-link:is(:hover, :focus-visible) span {
 
   color: var(--bg);
 

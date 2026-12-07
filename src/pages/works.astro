@@ -5,12 +5,25 @@ import { getCollection } from "astro:content";
 import ProjectCard from "../components/ProjectCard.astro";
 
 const projects = await getCollection("projects");
+const featuredOrder = [
+  "001-minero",
+  "07-campana-huesca",
+  "08-kapsula",
+  "000-reel",
+  "04-cala-natural",
+];
+const orderById = new Map(featuredOrder.map((id, index) => [id, index]));
+
+projects.sort(
+  (a, b) =>
+    (orderById.get(a.id) ?? featuredOrder.length) -
+    (orderById.get(b.id) ?? featuredOrder.length),
+);
 ---
 
 <Layout
   title="Work — Ariel"
   description="Selected sound design, sound editing and audio work by Ariel."
-  lang="en"
 >
   <main>
     <section class="work-page-header">
@@ -22,11 +35,76 @@ const projects = await getCollection("projects");
     </section>
 
     <section class="work-page-projects">
+      <script is:inline>
+        if (
+          "IntersectionObserver" in window &&
+          window.matchMedia("(prefers-reduced-motion: no-preference)").matches
+        ) {
+          const section = document.currentScript.parentElement;
+          section.setAttribute("data-work-preparing", "");
+          window.setTimeout(() => section.removeAttribute("data-work-preparing"), 1000);
+        }
+      </script>
       <div class="projects">
         {projects.map((project) => (
-          <ProjectCard project={project} lang="en" />
+          <ProjectCard project={project} />
         ))}
       </div>
     </section>
   </main>
 </Layout>
+
+<script>
+  import { revealOnScroll } from "../scripts/reveal-on-scroll";
+
+  const grid = document.querySelector(".work-page-projects");
+
+  if (grid) {
+    revealOnScroll(grid.querySelectorAll(".project"), {
+      stagger: 140,
+      animateVisible: grid.hasAttribute("data-work-preparing"),
+    });
+    grid.removeAttribute("data-work-preparing");
+  }
+</script>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .work-page-header > *,
+    .work-page-projects :global(.project.revealed) {
+      animation: work-enter 1350ms ease-in-out var(--reveal-delay, 0ms) backwards;
+    }
+
+    .work-page-header h1 {
+      --reveal-delay: 120ms;
+    }
+
+    .work-page-header .intro {
+      --reveal-delay: 240ms;
+    }
+
+    .work-page-projects[data-work-preparing] :global(.project),
+    .work-page-projects :global(.project.reveal-pending) {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .work-page-projects[data-work-preparing] :global(.project:focus-within),
+    .work-page-projects :global(.project.reveal-pending:focus-within) {
+      opacity: 1;
+      transform: none;
+    }
+
+    .work-page-projects :global(.project.revealed:focus-within) {
+      animation: none;
+    }
+  }
+
+  @keyframes work-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+</style>

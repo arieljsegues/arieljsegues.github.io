@@ -1,0 +1,101 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const words = text.split(" ");
+---
+
+<span class="motion-text">
+  <span class="motion-text-label">{text}</span>
+  <span aria-hidden="true" data-motion-text>
+    {words.map((word, index) => (
+      <>
+        {index > 0 && " "}
+        <span class="motion-word">
+          {Array.from(word, (letter) => (
+            <span class="motion-letter"><span>{letter}</span></span>
+          ))}
+        </span>
+      </>
+    ))}
+  </span>
+</span>
+
+<style>
+  .motion-text-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .motion-word {
+    display: inline-block;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .motion-letter,
+    .motion-letter > span {
+      display: inline-block;
+    }
+
+    .motion-letter > span {
+      transform: translate(var(--letter-x, 0px), var(--letter-y, 0px));
+      transition: transform 650ms var(--ease-out);
+    }
+  }
+</style>
+
+<script>
+  const canMove = window.matchMedia(
+    "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+  );
+
+  document.querySelectorAll<HTMLElement>("[data-motion-text]").forEach((phrase) => {
+    const letters = Array.from(phrase.querySelectorAll<HTMLElement>(".motion-letter"));
+    let active = new Set<HTMLElement>();
+
+    function resetLetter(letter: HTMLElement) {
+      letter.style.removeProperty("--letter-x");
+      letter.style.removeProperty("--letter-y");
+    }
+
+    function resetPhrase() {
+      active.forEach(resetLetter);
+      active.clear();
+    }
+
+    phrase.addEventListener("pointermove", (event) => {
+      if (!canMove.matches || event.pointerType === "touch") return;
+
+      const positions = letters.map((letter) => letter.getBoundingClientRect());
+      const nearby = new Set<HTMLElement>();
+      positions.forEach(({ left, top, width, height }, index) => {
+        const dx = left + width / 2 - event.clientX;
+        const dy = top + height / 2 - event.clientY;
+        const distance = Math.hypot(dx, dy);
+        const range = Math.max(26, height * 0.8);
+        if (distance >= range) return;
+
+        const strength = Math.min(7, height * 0.16) * (1 - distance / range) ** 2;
+        const angle = distance ? Math.atan2(dy, dx) : -Math.PI / 2;
+        const letter = letters[index];
+        letter.style.setProperty("--letter-x", `${Math.cos(angle) * strength}px`);
+        letter.style.setProperty("--letter-y", `${Math.sin(angle) * strength}px`);
+        nearby.add(letter);
+      });
+
+      active.forEach((letter) => {
+        if (!nearby.has(letter)) resetLetter(letter);
+      });
+      active = nearby;
+    });
+
+    phrase.addEventListener("pointerleave", resetPhrase);
+    canMove.addEventListener("change", resetPhrase);
+  });
+</script>

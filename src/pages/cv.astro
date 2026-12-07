@@ -1,6 +1,15 @@
 
 ---
 import Layout from "../layouts/layout.astro";
+
+const sections = [
+  ["profile", "Profile"],
+  ["experience", "Experience"],
+  ["practice", "Areas of practice"],
+  ["tools", "Tools & languages"],
+  ["education", "Education"],
+  ["achievement", "Achievement"],
+];
 ---
 
 <Layout
@@ -13,7 +22,7 @@ import Layout from "../layouts/layout.astro";
 
       <h1>
         Ariel Jiménez<br />
-        Segués.
+        <em>Segués.</em>
       </h1>
 
       <p class="intro">
@@ -25,11 +34,15 @@ import Layout from "../layouts/layout.astro";
         href="/cv/ariel-segues-cv.pdf"
         download
       >
-        Download CV ↗
+        Download CV <span aria-hidden="true">↓</span>
       </a>
     </section>
 
-    <section class="cv-section cv-profile">
+    <nav class="cv-index" aria-label="CV sections">
+      {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+
+    <section id="profile" class="cv-section cv-profile">
       <div class="cv-label">
         <p class="section-label">01 / PROFILE</p>
       </div>
@@ -52,13 +65,13 @@ import Layout from "../layouts/layout.astro";
       </div>
     </section>
 
-    <section class="cv-section">
+    <section id="experience" class="cv-section">
       <div class="cv-label">
         <p class="section-label">02 / EXPERIENCE</p>
       </div>
 
       <div class="cv-content">
-        <article class="cv-entry">
+        <article class="cv-entry cv-current">
           <div class="cv-date">2026 — PRESENT</div>
 
           <div class="cv-entry-body">
@@ -146,7 +159,7 @@ import Layout from "../layouts/layout.astro";
       </div>
     </section>
 
-    <section class="cv-section">
+    <section id="practice" class="cv-section">
       <div class="cv-label">
         <p class="section-label">03 / AREAS OF PRACTICE</p>
       </div>
@@ -171,7 +184,7 @@ import Layout from "../layouts/layout.astro";
       </div>
     </section>
 
-    <section class="cv-section cv-two-column">
+    <section id="tools" class="cv-section cv-two-column">
       <div class="cv-block">
         <p class="section-label">04 / TOOLS & TECHNICAL</p>
 
@@ -231,7 +244,7 @@ import Layout from "../layouts/layout.astro";
       </div>
     </section>
 
-    <section class="cv-section">
+    <section id="education" class="cv-section">
       <div class="cv-label">
         <p class="section-label">05 / EDUCATION</p>
       </div>
@@ -275,7 +288,7 @@ import Layout from "../layouts/layout.astro";
       </div>
     </section>
 
-    <section class="cv-section cv-achievements">
+    <section id="achievement" class="cv-section cv-achievements">
       <div class="cv-label">
         <p class="section-label">06 / ACHIEVEMENT</p>
       </div>
@@ -293,3 +306,151 @@ import Layout from "../layouts/layout.astro";
     </section>
   </main>
 </Layout>
+
+<script>
+  import { revealOnScroll } from "../scripts/reveal-on-scroll";
+
+  revealOnScroll(
+    document.querySelectorAll(
+      ".cv-section .cv-label, .cv-entry, .cv-profile .cv-content, .cv-skills-text, .cv-block, .achievement",
+    ),
+    { stagger: 140 },
+  );
+</script>
+
+<style>
+  .cv-page .cv-hero {
+    position: relative;
+    isolation: isolate;
+    max-width: none;
+    min-height: min(660px, 67svh);
+  }
+
+  .cv-hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: 5% 0 5% 47%;
+    background:
+      radial-gradient(ellipse at center, var(--accent-soft), transparent 68%),
+      repeating-radial-gradient(ellipse at center, transparent 0 22px, var(--line) 23px 24px);
+    mask-image: radial-gradient(ellipse at center, #000 10%, transparent 72%);
+    content: "";
+    pointer-events: none;
+  }
+
+  .cv-hero h1 em {
+    color: var(--accent);
+    font-weight: inherit;
+  }
+
+  .cv-page .cv-download {
+    min-height: 48px;
+    padding: 0 18px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 650;
+  }
+
+  .cv-page .cv-download:is(:hover, :focus-visible) {
+    background: var(--bg);
+    color: var(--accent);
+  }
+
+  .cv-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px clamp(14px, 3vw, 36px);
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .cv-index a {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    color: var(--text-soft);
+    font-size: 13px;
+  }
+
+  .cv-index a:is(:hover, :focus-visible) {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .cv-section {
+    scroll-margin-top: 82px;
+  }
+
+  :is(#experience, #education) .cv-entry {
+    position: relative;
+    padding-inline-start: clamp(18px, 3vw, 36px);
+    border-inline-start: 1px solid var(--line-strong);
+  }
+
+  .cv-entry::before {
+    position: absolute;
+    inset: 9px auto auto -4px;
+    width: 7px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--text-soft);
+    content: "";
+  }
+
+  .cv-current::before {
+    background: var(--accent);
+    box-shadow: 0 0 0 5px var(--accent-soft);
+  }
+
+  .cv-entry .cv-date {
+    color: var(--text-soft);
+    font-size: 11px;
+  }
+
+  .cv-current .cv-date {
+    color: var(--accent);
+  }
+
+  @media (max-width: 700px) {
+    .cv-hero::before {
+      display: none;
+    }
+
+    .cv-page .cv-hero {
+      min-height: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cv-hero > *,
+    .cv-index,
+    .cv-page :global(.revealed) {
+      animation: cv-enter 1350ms ease-in-out var(--reveal-delay, 0ms) backwards;
+    }
+
+    .cv-hero h1 { --reveal-delay: 120ms; }
+    .cv-hero .intro { --reveal-delay: 240ms; }
+    .cv-hero .cv-download { --reveal-delay: 360ms; }
+    .cv-index { --reveal-delay: 480ms; }
+
+    .cv-page :global(.reveal-pending) {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .cv-download:focus-visible,
+    .cv-index:focus-within {
+      animation: none;
+    }
+  }
+
+  @keyframes cv-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+</style>

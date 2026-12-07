@@ -1,6 +1,15 @@
 
 ---
 import Layout from "../layouts/layout.astro";
+
+const services = [
+  "Immersive Sound Design",
+  "Spatial Audio",
+  "Multichannel Mixing",
+  "Audiovisual Installations",
+  "Interactive Sound",
+  "Audio Systems & Implementation",
+];
 ---
 
 <Layout
@@ -9,47 +18,46 @@ import Layout from "../layouts/layout.astro";
 >
   <main class="about-page">
     <section class="about-hero" aria-labelledby="about-title">
-      <div class="about-topline">
-        <p class="eyebrow">
-          <span class="about-status-dot" aria-hidden="true"></span>
-          ABOUT / 01
-        </p>
-        <span class="about-hero-meta">
-          IMMERSIVE AUDIO / SPATIAL SOUND
-        </span>
-      </div>
+      <div class="about-hero-copy">
+        <p class="eyebrow">ABOUT / ARIEL J. SEGUÉS</p>
+        <h1 id="about-title">
+          Sound that
+          <br />
+          <span>shapes</span> space.
+        </h1>
 
-      <h1 id="about-title">
-        Sound that
-        <br />
-        <span>shapes</span> space.
-      </h1>
-
-      <div class="about-hero-bottom">
         <p class="intro">
-          I'm an immersive audio and sound designer working across
-          spatial sound, audiovisual installations and environments.
-          I create sonic experiences that shape how people perceive
-          and interact with a space.
+          I design spatial sound for installations, exhibitions and interactive
+          experiences. My work explores how sound changes the way people
+          perceive and move through a space.
         </p>
 
-        <div class="about-hero-index" aria-hidden="true">
-          <span>BARCELONA, SPAIN</span>
-          <span>WORKING WORLDWIDE ↗</span>
+        <div class="about-hero-links">
+          <a href="/works">Explore my work <span aria-hidden="true">↗</span></a>
+          <a href="/cv">View CV <span aria-hidden="true">↗</span></a>
         </div>
       </div>
+
+      <figure class="about-photo-frame about-portrait">
+        <img
+          src="/images/about.jpg"
+          alt="Ariel J. Segués"
+          width="1195"
+          height="896"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </figure>
     </section>
 
     <section class="about-content" aria-label="Profile and approach">
       <div class="about-column about-profile">
-        <p class="section-label">02 / Approach</p>
+        <h2 class="about-heading">Approach</h2>
 
         <div class="about-text">
           <p>
-            I approach sound as a way of <em>shaping space and experience.</em>
-            Working across sound design, spatial composition and
-            multichannel mixing, I create sound environments for
-            installations, exhibitions and audiovisual projects.
+            I combine sound design, spatial composition and multichannel
+            mixing to build sound environments around the needs of each project.
           </p>
 
           <p>
@@ -68,57 +76,15 @@ import Layout from "../layouts/layout.astro";
       </div>
 
       <div class="about-column about-services">
-        <div class="about-services-heading">
-          <p class="section-label">03 / What I do</p>
-          <span class="about-count">AUDIO PRACTICE</span>
-        </div>
-
-        <div class="services">
-          <div class="service">
-            <span>01</span>
-            <strong>Immersive Sound Design</strong>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-          </div>
-
-          <div class="service">
-            <span>02</span>
-            <strong>Spatial Audio</strong>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-          </div>
-
-          <div class="service">
-            <span>03</span>
-            <strong>Multichannel Mixing</strong>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-          </div>
-
-          <div class="service">
-            <span>04</span>
-            <strong>Audiovisual Installations</strong>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-          </div>
-
-          <div class="service">
-            <span>05</span>
-            <strong>Interactive Sound</strong>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-          </div>
-
-          <div class="service">
-            <span>06</span>
-            <strong>Audio Systems & Implementation</strong>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-          </div>
-        </div>
+        <h2 class="about-heading">What I do</h2>
+        <ul class="about-service-list">
+          {services.map((service) => <li>{service}</li>)}
+        </ul>
       </div>
     </section>
 
     <section class="about-formats" aria-label="Audio formats and tools">
-      <div class="about-formats-heading">
-        <p class="section-label">04 / Technical practice</p>
-        <span class="about-count">SELECTED FORMATS & TOOLS</span>
-      </div>
-
+      <h2 class="about-heading">Technical practice</h2>
       <div class="about-formats-grid">
         <div class="about-format">
           <span class="format-label">Audio formats</span>
@@ -160,25 +126,7 @@ import Layout from "../layouts/layout.astro";
       </div>
     </section>
 
-    <section class="about-photo" aria-label="About Ariel">
-      <div class="about-photo-frame">
-        <img
-          src="/images/about.jpg"
-          alt="Ariel J. Segués"
-          loading="lazy"
-          decoding="async"
-        />
-
-        <div class="about-photo-caption">
-          <span>ARIEL J. SEGUÉS</span>
-          <span>SOUND / SPACE / EXPERIENCE</span>
-        </div>
-      </div>
-    </section>
-
     <section class="about-contact" aria-labelledby="about-contact-title">
-      <p class="section-label">05 / Next step</p>
-
       <h2 id="about-contact-title">
         Let's create
         <br />
@@ -197,3 +145,207 @@ import Layout from "../layouts/layout.astro";
     </section>
   </main>
 </Layout>
+
+<script>
+  import { revealOnScroll } from "../scripts/reveal-on-scroll";
+
+  revealOnScroll(
+    document.querySelectorAll(
+      ".about-content .about-column, .about-formats .about-heading, .about-format, .about-credit, .about-contact",
+    ),
+    { stagger: 140 },
+  );
+</script>
+
+<style>
+  .about-page .about-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 90px);
+    min-height: auto;
+    padding: clamp(60px, 8vw, 112px) 0;
+  }
+
+  .about-page .about-hero::before {
+    content: none;
+  }
+
+  .about-page .about-hero h1 {
+    margin: 20px 0 24px;
+    font-size: clamp(48px, 7.4vw, 110px);
+    letter-spacing: -0.075em;
+    line-height: 0.94;
+  }
+
+  .about-hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-top: 24px;
+  }
+
+  .about-hero-links a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 9px;
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  .about-hero-links a:is(:hover, :focus-visible),
+  .about-hero-links span {
+    color: var(--accent);
+  }
+
+  .about-portrait {
+    margin: 0;
+    aspect-ratio: 1195 / 896;
+  }
+
+  .about-portrait img {
+    height: auto;
+    object-fit: contain;
+    transform: none;
+    transition: none;
+  }
+
+  .about-portrait::after {
+    content: none;
+  }
+
+  .about-heading {
+    margin: 0 0 24px;
+    color: var(--text);
+    font-size: clamp(25px, 3.2vw, 42px);
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    line-height: 1.1;
+  }
+
+  .about-service-list {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+  }
+
+  .about-service-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--text-soft);
+    font-size: 15px;
+  }
+
+  .about-service-list li::before {
+    width: 5px;
+    height: 5px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--accent);
+    content: "";
+  }
+
+  .about-formats {
+    padding: clamp(38px, 6vw, 76px) 0;
+    border-block: 1px solid var(--line);
+  }
+
+  .about-formats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .about-format {
+    padding: clamp(16px, 2.4vw, 30px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--bg-raised);
+  }
+
+  .about-format .format-label {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .about-format p {
+    margin: 12px 0 0;
+    color: var(--text-soft);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .about-format i {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .about-page .about-contact {
+    border-top: 1px solid var(--line);
+  }
+
+  .about-contact h2,
+  .about-contact-description {
+    grid-column: 1;
+  }
+
+  @media (min-width: 801px) {
+    .about-page .about-contact-link {
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .about-page .about-hero,
+    .about-formats-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-portrait {
+      width: min(100%, 560px);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .about-hero-copy > *,
+    .about-portrait,
+    .about-page :global(.revealed) {
+      animation: about-enter 1350ms ease-in-out var(--reveal-delay, 0ms) backwards;
+    }
+
+    .about-hero-copy h1 { --reveal-delay: 120ms; }
+    .about-hero-copy .intro { --reveal-delay: 240ms; }
+    .about-hero-links { --reveal-delay: 360ms; }
+    .about-portrait { --reveal-delay: 220ms; }
+
+    .about-page :global(.reveal-pending) {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .about-page :global(.reveal-pending:focus-within) {
+      opacity: 1;
+      transform: none;
+    }
+
+    .about-hero-links:focus-within,
+    .about-page :global(.revealed:focus-within) {
+      animation: none;
+    }
+  }
+
+  @keyframes about-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+</style>
